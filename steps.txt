@@ -22,7 +22,8 @@
 
 10. One cycle completed
 
-11. Now make changes to mycode.py to append a new row in data(to change the data), check changes via "dvc status"
+11. Now make changes to mycode.py to append a new row in data(to change the data), and run mycode.py. 
+    check changes via "dvc status"
 
 12. Again -> "dvc commit" (it will change the MD5 token in data.dvc) and then "dvc push" (it will update S3 folder)
 
@@ -30,4 +31,11 @@
 
 14. Check dvc/git status, everything should be upto date.
 
-15. Now repeat step 10-12 for v3 of data.
+15. To Return to the first version of data, run -> "git log --oneline", copy id of first version of data.
+    run -> "git checkout {id}" it will change the mycode.py file to the "first version of data".
+    Run "dvc pull" to also return to first version of data. It will return the data present in data folder to
+    its previous version. 
+
+16. To again return to the second version or to the latest commit, run "git checkout main". 
+    It will update the mycode.py file to the latest version. Run "dvc pull" to also return to second version
+    of data or the latest data. It will return the data present in data folder to its latest version.
